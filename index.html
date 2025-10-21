@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will you be my girlfriend, Des? 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #fff0f6;
+      --bg2: #ffeef8;
+      --pink1: #ff5c9e;
+      --pink2: #ff86b8;
+      --muted: #6b3b4f;
+      --card: rgba(255,255,255,0.85);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: radial-gradient(circle at 10% 10%, var(--bg2) 0%, var(--bg1) 45%, #fff 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:820px;
+      border-radius:20px;
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.95));
+      padding:28px;
+      box-shadow: 0 12px 40px rgba(255,100,150,0.12);
+      position:relative;
+      overflow:visible;
+      text-align:center;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(20px,4.2vw,36px);
+      color:var(--pink1);
+      font-weight:800;
+      letter-spacing:-0.02em;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    h1 .tiny{font-size:0.9em; transform:translateY(1px);}
+
+    .stage{
+      margin-top:18px;
+      height:300px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+    }
+
+    .message-box{
+      width:100%;
+      max-width:680px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,252,0.95));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: 0 8px 18px rgba(255,120,160,0.06);
+      color:var(--muted);
+      font-weight:600;
+      font-size:clamp(16px,3vw,20px);
+      line-height:1.45;
+      pointer-events:auto;
+    }
+
+    .cursor{
+      display:inline-block;
+      width:10px;
+      height:20px;
+      background:var(--pink2);
+      margin-left:6px;
+      vertical-align:middle;
+      animation: blink 1s steps(2) infinite;
+    }
+    @keyframes blink{ 50%{ opacity:0 } }
+
+    .controls{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      pointer-events:auto;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 18px;
+      border-radius:999px;
+      border:0;
+      font-weight:800;
+      cursor:pointer;
+      min-width:120px;
+      transform:translateZ(0);
+      box-shadow: 0 8px 20px rgba(255,100,150,0.12);
+      transition: transform .12s ease, box-shadow .12s ease;
+      user-select:none;
+    }
+    .btn:active{ transform:translateY(2px) }
+    .yes{
+      background: linear-gradient(180deg,var(--pink1),var(--pink2));
+      color:white;
+    }
+    .no{
+      background: linear-gradient(180deg,#fff,#fff0f3);
+      border:2px solid #ffd1e2;
+      color:var(--pink1);
+      font-weight:700;
+    }
+
+    /* floating hearts (bg) */
+    .bg-heart{
+      position:absolute;
+      font-size:28px;
+      opacity:0.14;
+      transform-origin:center;
+      animation: floatUp var(--dur,7s) linear infinite, sway 4s ease-in-out infinite;
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(12vh) scale(.9); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform: translateY(-34vh) scale(1.05); opacity:0; }
+    }
+    @keyframes sway{
+      0%{ transform: translateY(0) rotate(-6deg) }
+      50%{ transform: translateY(6px) rotate(6deg) }
+      100%{ transform: translateY(0) rotate(-6deg) }
+    }
+
+    /* clickable floating hearts from yes */
+    .pop-heart{
+      position:absolute;
+      font-size:24px;
+      pointer-events:none;
+      animation: popUp 900ms forwards cubic-bezier(.22,.9,.28,1);
+      transform-origin:center;
+    }
+    @keyframes popUp{
+      0%{ transform: translateY(0) scale(.9); opacity:1 }
+      60%{ transform: translateY(-40px) scale(1.12); opacity:1 }
+      100%{ transform: translateY(-140px) scale(.9); opacity:0 }
+    }
+
+    /* celebration overlay */
+    .overlay{
+      position:absolute;
+      left:0; right:0; top:0; bottom:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+    }
+    .big-yes{
+      font-size:clamp(28px,6vw,64px);
+      color:var(--pink1);
+      font-weight:900;
+      text-shadow: 0 18px 40px rgba(255,100,150,0.12);
+      transform:translateY(-8px);
+      opacity:0;
+      transition:opacity .4s ease, transform .4s ease;
+    }
+    .big-yes.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+
+    .note{
+      margin-top:12px;
+      font-size:13px;
+      color:#9b5a76;
+    }
+
+    /* responsive */
+    @media (max-width:420px){
+      .stage{ height:220px }
+      .message-box{ font-size:15px; padding:14px }
+      .btn{ min-width:110px; padding:10px 14px }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main" aria-labelledby="mainTitle">
+    <h1 id="mainTitle">Hi Des <span class="tiny">💗</span></h1>
+
+    <div class="stage" id="stage" aria-hidden="false">
+      <!-- decorative hearts inserted by JS -->
+    </div>
+
+    <div class="message-box" id="msgBox" aria-live="polite">
+      <!-- typed message appears here -->
+      <span id="typed"></span><span class="cursor" id="cursor" aria-hidden="true"></span>
+    </div>
+
+    <div class="controls" id="controls" aria-hidden="true">
+      <button class="btn yes" id="yesBtn">Yes 💕</button>
+      <button class="btn no" id="noBtn">No 😅</button>
+    </div>
+
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div class="big-yes" id="bigYes">Yes! 💖</div>
+    </div>
+
+    <p class="note">Tap the message or wait — the message will reveal itself. Then choose a button.</p>
+  </main>
+
+  <script>
+    // message from user (kept faithful but tidied punctuation)
+    const fullMessage = "Hi Des — I have something to ask you. I know we have not known each other long, but you make me very happy and I love you so much. I would love to be with you... will you be my girlfriend?";
+    const typedEl = document.getElementById('typed');
+    const cursor = document.getElementById('cursor');
+    const controls = document.getElementById('controls');
+    const stage = document.getElementById('stage');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const overlay = document.getElementById('overlay');
+    const bigYes = document.getElementById('bigYes');
+
+    // helper
+    function rnd(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+    // Typewriter effect (with small natural pauses)
+    let i = 0;
+    const baseDelay = 28; // typing speed
+    function typeNext(){
+      if(i < fullMessage.length){
+        const ch = fullMessage[i++];
+        typedEl.textContent += ch;
+        // longer pauses after punctuation
+        let delay = baseDelay;
+        if(ch === ',' ) delay = baseDelay + 80;
+        if(ch === '.' ) delay = baseDelay + 160;
+        if(ch === '?' ) delay = baseDelay + 220;
+        setTimeout(typeNext, delay + rnd(-8,20));
+      } else {
+        // done typing
+        cursor.style.display = 'none';
+        showControls();
+      }
+    }
+
+    // start typing when page loads, or on click on message box (only once)
+    let started = false;
+    function startTyping(){
+      if(started) return;
+      started = true;
+      typedEl.textContent = '';
+      cursor.style.display = 'inline-block';
+      setTimeout(typeNext, 450);
+    }
+    document.getElementById('msgBox').addEventListener('click', startTyping);
+    window.addEventListener('load', ()=> {
+      // small delay to let user settle
+      setTimeout(startTyping, 700);
+      makeBgHearts(10);
+    });
+
+    // show controls after typed
+    function showControls(){
+      controls.setAttribute('aria-hidden','false');
+      controls.style.opacity = 1;
+      // enable pointer events
+      controls.style.pointerEvents = 'auto';
+    }
+
+    // background hearts
+    const heartEmojis = ['💖','💗','💞','💕'];
+    function makeBgHearts(count=8){
+      for(let k=0;k<count;k++){
+        const h = document.createElement('div');
+        h.className = 'bg-heart';
+        h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+        const left = Math.random()*100;
+        const size = rnd(14,36);
+        const dur = (Math.random()*6 + 5).toFixed(2) + 's';
+        h.style.left = left + '%';
+        h.style.top = (60 + Math.random()*30) + '%';
+        h.style.fontSize = size + 'px';
+        h.style.setProperty('--dur', dur);
+        h.style.setProperty('--x', (rnd(-24,24))+'px');
+        h.style.opacity = (Math.random()*0.14+0.04).toFixed(2);
+        stage.appendChild(h);
+      }
+    }
+
+    // spawn small animated hearts for celebration
+    function spawnPop(xPct, yPct, count=8){
+      for(let j=0;j<count;j++){
+        const ph = document.createElement('div');
+        ph.className = 'pop-heart';
+        ph.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+        const size = rnd(18,40);
+        ph.style.fontSize = size+'px';
+        // position relative to stage
+        ph.style.left = `calc(${xPct}% - ${size/2}px)`;
+        ph.style.top = `calc(${yPct}% - ${size/2}px)`;
+        ph.style.color = ['#ff5c9e','#ff77b6','#ff3b86'][Math.floor(Math.random()*3)];
+        stage.appendChild(ph);
+        // remove after animation
+        setTimeout(()=> ph.remove(), 950);
+      }
+    }
+
+    // When Yes clicked
+    yesBtn.addEventListener('click', (e)=>{
+      // celebrate: show big yes and spawn hearts
+      overlay.setAttribute('aria-hidden','false');
+      bigYes.classList.add('show');
+      bigYes.textContent = 'Yes! 💖';
+      // spawn hearts around center of stage
+      spawnPop(50, 50, 16);
+      // gentle pulse on button
+      yesBtn.style.transform = 'scale(1.04)';
+      setTimeout(()=> yesBtn.style.transform = '', 350);
+      // show a small follow-up message in the box
+      setTimeout(()=> {
+        typedEl.textContent = typedEl.textContent + "\n\nI can't wait to make you smile every day ❤️";
+      }, 600);
+    });
+
+    // Make the No button playful: it will dodge cursor/touch
+    function dodgeNoButton(){
+      const wrapRect = document.querySelector('.wrap').getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const pad = 14;
+      // compute random position within wrap but keep inside
+      const maxLeft = Math.max(8, wrapRect.width - btnRect.width - 24);
+      const maxTop  = Math.max(8, wrapRect.height - btnRect.height - 24);
+      const nx = rnd(8, Math.floor(maxLeft));
+      const ny = rnd(8, Math.floor(maxTop));
+      noBtn.style.position = 'relative';
+      noBtn.style.left = nx - (btnRect.left - wrapRect.left) + 'px';
+      noBtn.style.top  = ny - (btnRect.top - wrapRect.top) + 'px';
+    }
+
+    // on hover/mouseenter move the no button
+    noBtn.addEventListener('mouseenter', (e)=>{
+      dodgeNoButton();
+    });
+    // on touch (mobile), move when user tries to tap
+    noBtn.addEventListener('touchstart', (e)=>{
+      e.preventDefault();
+      dodgeNoButton();
+    });
+
+    // also allow keyboard navigation: pressing n focuses yes instead (soft nudge)
+    noBtn.addEventListener('focus', ()=> {
+      setTimeout(()=> yesBtn.focus(), 60);
+    });
+
+    // small gentle automatic bursts so page feels alive
+    setInterval(()=> {
+      spawnPop( rnd(30,70), rnd(45,82), rnd(2,6) );
+    }, 5200);
+
+    // Accessibility: let Enter/Space on yes button activate
+    yesBtn.addEventListener('keydown', (ev)=>{
+      if(ev.key === 'Enter' || ev.key === ' '){
+        ev.preventDefault();
+        yesBtn.click();
+      }
+    });
+
+  </script>
+</body>
+</html>
